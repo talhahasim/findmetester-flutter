@@ -1,0 +1,27 @@
+group 'dev.findmetester.flutter'
+version '2.0.0'
+
+apply plugin: 'com.android.library'
+
+// AGP 9 compiles Kotlin itself unless the app turns that off. Before that, a plugin does it.
+def agp = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
+def builtInKotlin = agp >= 9 && findProperty('android.builtInKotlin') != 'false'
+if (!builtInKotlin) {
+    apply plugin: 'org.jetbrains.kotlin.android'
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        compilerOptions.jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+android {
+    namespace 'dev.findmetester.sdk'
+    compileSdk 35
+    defaultConfig { minSdk 21 }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    if (!builtInKotlin) sourceSets { main.java.srcDirs += 'src/main/kotlin' }
+}
+
+dependencies { implementation 'androidx.work:work-runtime-ktx:2.9.1' }

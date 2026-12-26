@@ -1,0 +1,20 @@
+name: findmetester
+description: Automatic daily check-in for FindMeTester closed tests on Android.
+version: 2.0.0
+homepage: https://findmetester.com/sdk
+repository: https://github.com/talhahasim/findmetester-flutter
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.findmetester.flutter
+        pluginClass: FindMeTesterPlugin

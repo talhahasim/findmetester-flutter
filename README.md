@@ -1,57 +1,41 @@
-# FindMeTester Flutter SDK
+# findmetester
 
-Integrate your Flutter Android app with the [FindMeTester](https://findmetester.com) testing platform.
+Automatic daily check-in for [FindMeTester](https://findmetester.com) closed tests on Android. Your testers connect their phone once and don't have to check in by hand.
 
-## Features
+## Install
 
-- Auto-registers app metadata on first init
-- Sends daily heartbeat via Workmanager
-- Platform plugin for app icon extraction
-- No extra permissions required
-
-## Installation
-
-```yaml
-dependencies:
-  findmetester: ^1.0.0
+```sh
+flutter pub add findmetester:^2.0.0
 ```
 
-### Dependencies
+## Use
 
-```yaml
-dependencies:
-  http: ^1.0.0
-  package_info_plus: ^8.0.0
-  shared_preferences: ^2.0.0
-  workmanager: ^0.5.0
-```
-
-## Usage
+Get your key on the [Add app](https://findmetester.com/apps/new) page and start the SDK once, when your app starts.
 
 ```dart
 import 'package:findmetester/findmetester.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await FindMeTester.init('fmt_your_sdk_key');
-  runApp(MyApp());
+  FindMeTester.init('fmt_your_sdk_key');
+  runApp(const MyApp());
 }
 ```
 
-## Native Plugin (Optional)
+It does nothing on other platforms.
 
-Add `FindMeTesterPlugin.kt` to your Android module and register it for app icon extraction support.
+Run a debug build once. The app then shows up on FindMeTester with its name, package and icon.
 
-## Get Your SDK Key
+## What it does
 
-1. Go to [findmetester.com](https://findmetester.com)
-2. Add your app in the dashboard
-3. Copy the SDK key from the app settings
+- **Debug builds** report the app's name, package, version and icon each time they start.
+- **Release builds** send, schedule and show nothing until a tester opens the connect link on FindMeTester and agrees in the dialog.
+- After that the app checks in once a day while it is installed and online, and stops when the test ends.
+- It sends the SDK key, the package name, the tester's token and the app details above. No device identifiers and no usage data. Mention it in your Data safety form.
 
 ## Requirements
 
-- Flutter 3.0+
-- Android only (iOS is no-op)
+Flutter 3.10 or higher.
 
 ## License
 

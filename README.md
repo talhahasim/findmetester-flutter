@@ -4,9 +4,16 @@ Automatic daily check-in for [FindMeTester](https://findmetester.com) closed tes
 
 ## Install
 
-```sh
-flutter pub add findmetester --git-url=https://github.com/talhahasim/findmetester-flutter.git --git-ref=2.0.0
+```yaml
+# pubspec.yaml
+dependencies:
+  findmetester:
+    git:
+      url: https://github.com/talhahasim/findmetester-flutter.git
+      ref: 2.0.0
 ```
+
+Then run `flutter pub get`.
 
 ## Use
 

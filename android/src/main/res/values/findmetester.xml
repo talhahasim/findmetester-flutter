@@ -1,6 +1,6 @@
 <resources>
     <string name="findmetester_title">Connect to FindMeTester?</string>
-    <string name="findmetester_message">%1$s will tell FindMeTester once a day that it is installed on this phone. It stops when your test ends.</string>
+    <string name="findmetester_message">%1$s will tell FindMeTester on each day you open it. It stops when your test ends.</string>
     <string name="findmetester_connect">Connect</string>
     <string name="findmetester_cancel">Cancel</string>
 </resources>

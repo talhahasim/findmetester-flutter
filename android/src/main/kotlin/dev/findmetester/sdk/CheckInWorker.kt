@@ -17,9 +17,9 @@ internal class CheckInWorker(context: Context, params: WorkerParameters) : Worke
         val prefs = FindMeTester.prefs(applicationContext)
         val key = prefs.getString("key", null) ?: return Result.success()
         val token = prefs.getString("token", null)
-        val today = System.currentTimeMillis() / 86_400_000L
         val debug = FindMeTester.isDebug(applicationContext)
-        if (!debug && prefs.getLong("day", -1) == today) return Result.success()
+        // Opened offline and online again only after midnight: that day is over, today needs its own opening.
+        val opened = prefs.getLong("opened", -1) == FindMeTester.today()
 
         return try {
             // A debug build reports itself on every start, so the developer sees it on the site at once.
@@ -27,9 +27,9 @@ internal class CheckInWorker(context: Context, params: WorkerParameters) : Worke
                 val info = body(key).put("appName", name()).put("versionName", version()).put("appIcon", icon())
                 if (post("register", info).first == 200) prefs.edit().putString("registered", key).apply()
             }
-            if (token == null || prefs.getLong("day", -1) == today) return Result.success()
+            if (token == null || !opened) return Result.success()
             val setup = token == FindMeTester.SETUP
-            val (code, reply) = post("heartbeat", body(key).apply { if (!setup) put("testerToken", token) })
+            val (code, reply) = post("heartbeat", body(key).put("opened", true).apply { if (!setup) put("testerToken", token) })
             when {
                 // The key, the package or the test is no longer valid: stop instead of asking forever.
                 code == 404 || (code == 200 && (setup || reply.optString("result") == "unknown_tester")) -> {
@@ -37,7 +37,7 @@ internal class CheckInWorker(context: Context, params: WorkerParameters) : Worke
                     Result.success()
                 }
                 code == 200 -> {
-                    prefs.edit().putLong("day", today).apply()
+                    prefs.edit().putLong("sent", System.currentTimeMillis()).apply()
                     Result.success()
                 }
                 code >= 500 -> Result.retry()

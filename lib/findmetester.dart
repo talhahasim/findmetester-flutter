@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Checks testers in on FindMeTester once a day. Android only; does nothing elsewhere.
+/// Checks testers in on FindMeTester on the days they open the app. Android only; does nothing elsewhere.
 abstract final class FindMeTester {
   static const _channel = MethodChannel('dev.findmetester/sdk');
 

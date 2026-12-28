@@ -1,6 +1,6 @@
 name: findmetester
-description: Automatic daily check-in for FindMeTester closed tests on Android.
-version: 2.0.0
+description: Automatic check-in for FindMeTester closed tests on Android.
+version: 2.1.0
 homepage: https://findmetester.com/sdk
 repository: https://github.com/talhahasim/findmetester-flutter
 

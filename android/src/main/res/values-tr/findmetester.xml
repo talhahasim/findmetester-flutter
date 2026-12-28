@@ -1,6 +1,6 @@
 <resources>
     <string name="findmetester_title">FindMeTester\'a bağlansın mı?</string>
-    <string name="findmetester_message">%1$s, bu telefonda yüklü olduğunu günde bir kez FindMeTester\'a bildirir. Testin bitince durur.</string>
+    <string name="findmetester_message">%1$s, onu açtığın günleri FindMeTester\'a bildirir. Testin bitince durur.</string>
     <string name="findmetester_connect">Bağla</string>
     <string name="findmetester_cancel">Vazgeç</string>
 </resources>
